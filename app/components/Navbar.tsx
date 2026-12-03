@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "../images/favicon.png";
+import logo from "../images/favicon.webp";
 import styles from "../styles/Navbar.module.css";
 
 const links = [

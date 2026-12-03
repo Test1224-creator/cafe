@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
-import gulberg from "../images/location1.png";
-import clifton from "../images/location2.png";
+import gulberg from "../images/location1.webp";
+import clifton from "../images/location2.webp";
 import styles from "../styles/Locations.module.css";
 
 type Location = {

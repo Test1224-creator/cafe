@@ -2,12 +2,12 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type FormEvent } from "react";
-import croissant from "../images/classic1.png";
-import cinnamon from "../images/classic2.png";
-import muffin from "../images/classic3.png";
-import knot from "../images/classic4.png";
-import cookie from "../images/classic5.png";
-import almond from "../images/classic6.png";
+import croissant from "../images/classic1.webp";
+import cinnamon from "../images/classic2.webp";
+import muffin from "../images/classic3.webp";
+import knot from "../images/classic4.webp";
+import cookie from "../images/classic5.webp";
+import almond from "../images/classic6.webp";
 import styles from "../styles/Orders.module.css";
 
 type Option = {

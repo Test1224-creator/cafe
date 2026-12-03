@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import logo from "../images/favicon.png";
+import logo from "../images/favicon.webp";
 import styles from "../styles/Footer.module.css";
 
 /** index matches Date.getDay(): 0 = Sunday */

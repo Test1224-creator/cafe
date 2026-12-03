@@ -2,10 +2,10 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import espresso from "../images/daily1.png";
-import pastries from "../images/daily2.png";
-import iced from "../images/daily3.png";
-import desserts from "../images/daily4.png";
+import espresso from "../images/daily1.webp";
+import pastries from "../images/daily2.webp";
+import iced from "../images/daily3.webp";
+import desserts from "../images/daily4.webp";
 import styles from "../styles/DailyMenu.module.css";
 
 type Slot = {

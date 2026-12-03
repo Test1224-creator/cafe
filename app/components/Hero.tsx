@@ -3,9 +3,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import splash from "../images/hero-section.png.png";
-import pour from "../images/herosection2.png";
-import iced from "../images/herosection3.png";
+import splash from "../images/hero-section.webp";
+import pour from "../images/herosection2.webp";
+import iced from "../images/herosection3.webp";
 import styles from "../styles/Hero.module.css";
 
 type Slide = {

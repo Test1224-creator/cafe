@@ -3,9 +3,9 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import espressoImg from "../images/daily1.png";
-import icedImg from "../images/daily3.png";
-import sweetImg from "../images/daily4.png";
+import espressoImg from "../images/daily1.webp";
+import icedImg from "../images/daily3.webp";
+import sweetImg from "../images/daily4.webp";
 import styles from "../styles/PrintedMenu.module.css";
 
 type Item = {
