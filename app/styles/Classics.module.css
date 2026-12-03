@@ -1,0 +1,209 @@
+.section {
+  --ink: #241a14;
+  --accent: #8b2c1a;
+  padding: 32px 0 24px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  max-width: 1160px;
+  height: clamp(420px, 40vw, 500px);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ---------- Floating bakes ---------- */
+
+/* each side is a column with one fixed gap, so spacing is always even */
+.side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap, 22px);
+  width: 34%;
+  /* the whole column floats together, so the gaps never change */
+  animation: float 6s ease-in-out infinite;
+}
+
+.sideLeft {
+  left: 0;
+  align-items: flex-start;
+}
+
+.sideRight {
+  right: 0;
+  align-items: flex-end;
+  animation-delay: -3s;
+}
+
+.bake {
+  position: relative;
+  width: var(--w);
+  margin: 0;
+  transform: rotate(var(--rotate));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sideLeft .bake {
+  margin-left: var(--offset);
+}
+
+.sideRight .bake {
+  margin-right: var(--offset);
+}
+
+.bake:hover {
+  z-index: 2;
+  transform: rotate(0deg) scale(1.08);
+}
+
+.bakeImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 18px rgba(60, 30, 10, 0.18));
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* name + price tag, shown on hover */
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fbefda;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px) rotate(calc(var(--rotate) * -1));
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.labelPrice {
+  color: #d9a066;
+}
+
+.bake:hover .label {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(0deg);
+}
+
+/* ---------- Center text ---------- */
+
+.text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 340px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.copy {
+  max-width: 270px;
+  margin: 18px auto 0;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.link {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.link:hover {
+  opacity: 0.6;
+}
+
+/* ---------- Phones: text on top, bakes in a 3×2 grid ---------- */
+
+@media (max-width: 768px) {
+  .stage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    height: auto;
+    padding: 0 20px;
+  }
+
+  .text {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: auto;
+    margin-bottom: 16px;
+    transform: none;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .bake {
+    width: auto;
+    margin: 0 !important;
+  }
+
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    animation: none;
+  }
+}

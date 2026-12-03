@@ -1,0 +1,353 @@
+.section {
+  --ink: #241a14;
+  --accent: #8b2c1a;
+  --card: #f5e6cb;
+  --line: rgba(36, 26, 20, 0.14);
+  /* same content width as the navbar (logo → Order button) */
+  width: min(1040px, calc(100% - 160px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+  color: var(--ink);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.intro {
+  margin: 20px 0 0;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* ---------- Cards ---------- */
+
+/* slider: four cards in view, arrows to scroll through the rest */
+.slider {
+  position: relative;
+  margin-top: 36px;
+}
+
+.grid {
+  --per-view: 4;
+  display: flex;
+  gap: 14px;
+  /* room so the hover lift isn't clipped */
+  padding: 4px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+.grid > .card {
+  flex: 0 0
+    calc((100% - (var(--per-view) - 1) * 14px) / var(--per-view));
+  scroll-snap-align: start;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fbefda;
+  color: var(--ink);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(60, 30, 10, 0.12);
+  transform: translateY(-50%);
+  transition:
+    opacity 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fbefda;
+}
+
+.arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arrowPrev {
+  left: -21px;
+}
+
+.arrowNext {
+  right: -21px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 14px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.cardActive {
+  border-color: var(--ink);
+  background: #f8ecd6;
+}
+
+.check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fbefda;
+  font-size: 10px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cardActive .check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.imageWrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 14px;
+}
+
+.image {
+  width: 92%;
+  height: auto;
+  filter: drop-shadow(0 10px 12px rgba(60, 30, 10, 0.18));
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.cardName {
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.15;
+}
+
+.cardDetail {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 0 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input::placeholder {
+  color: rgba(36, 26, 20, 0.4);
+}
+
+.input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.submit,
+.again {
+  height: 44px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fbefda;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.submit:hover,
+.again:hover {
+  background: #4a3a30;
+  transform: translateY(-2px);
+}
+
+/* ---------- Thank-you state ---------- */
+
+.thanks {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  animation: rise 0.5s ease both;
+}
+
+.thanksTitle {
+  margin: 0;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: 32px;
+}
+
+.thanksTitle em {
+  color: var(--accent);
+}
+
+.thanksText {
+  margin: 10px 0 22px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .grid {
+    --per-view: 3;
+  }
+
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .submit {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    width: calc(100% - 32px);
+    padding: 64px 0 72px;
+  }
+
+  .grid {
+    --per-view: 2;
+  }
+
+  .arrowPrev {
+    left: -8px;
+  }
+
+  .arrowNext {
+    right: -8px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .submit {
+    width: 100%;
+  }
+}

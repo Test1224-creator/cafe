@@ -1,0 +1,325 @@
+.hero {
+  --ink: #241a14;
+  --accent: #8b2c1a;
+  position: relative;
+  height: 90svh;
+  min-height: 520px;
+  /* clip sideways only, so timeline labels can sit below the fold line */
+  overflow-x: clip;
+  color: var(--ink);
+}
+
+/* ---------- Slides ---------- */
+
+.stage {
+  position: absolute;
+  inset: 110px 0 220px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.word {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(80px, min(17vw, 34svh), 290px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: translateY(24px);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.imageWrap {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  max-width: 92vw;
+  /* fade the photo's own background into the page */
+  mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    #000 55%,
+    transparent 100%
+  );
+  transform: scale(0.94);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.slide.active .word {
+  transform: translateY(0);
+}
+
+.slide.active .imageWrap {
+  transform: scale(1);
+}
+
+.image {
+  object-fit: contain;
+}
+
+/* ---------- Captions row ---------- */
+
+.captions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 230px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.captionRight {
+  justify-self: end;
+  text-align: right;
+}
+
+.fade {
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menuLink {
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.menuLink:hover {
+  opacity: 0.6;
+}
+
+/* ---------- Clock ---------- */
+
+.clock {
+  position: absolute;
+  right: max(80px, calc((100vw - 1200px) / 2 + 80px));
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.clockLabel {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.clockTime {
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.clockNote {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.track {
+  position: relative;
+  height: 1px;
+  background: rgba(36, 26, 20, 0.18);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink);
+}
+
+.head {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.stop {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  transform: translate(-50%, -4px);
+  cursor: pointer;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 26, 20, 0.45);
+  background: var(--page-bg, #fbefda);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.stopDone .dot {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.stopLabel {
+  margin-top: 30px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+.stop:first-of-type {
+  align-items: flex-start;
+  transform: translate(-4px, -4px);
+}
+
+.track > .stop:last-child {
+  align-items: flex-end;
+  transform: translate(calc(-100% + 4px), -4px);
+  cursor: default;
+}
+
+.stop[aria-current="true"] .stopLabel {
+  opacity: 1;
+}
+
+/* ---------- Short screens ---------- */
+
+@media (max-height: 800px) {
+  .stage {
+    inset: 100px 0 170px;
+  }
+
+  .captions {
+    bottom: 170px;
+  }
+
+  .clock {
+    bottom: 64px;
+  }
+
+  .clockTime {
+    font-size: 34px;
+  }
+
+  .timeline {
+    bottom: 24px;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 768px) {
+  .stage {
+    inset: 100px 0 260px;
+  }
+
+  .captions,
+  .timeline {
+    padding: 0 20px;
+  }
+
+  .captions {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 18px;
+    bottom: 200px;
+  }
+
+  .menuLink {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .clock {
+    right: 20px;
+    bottom: 70px;
+  }
+
+  .clockTime {
+    font-size: 32px;
+  }
+
+  .stopLabel {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .word,
+  .imageWrap {
+    transition: none;
+  }
+
+  .fade {
+    animation: none;
+  }
+}

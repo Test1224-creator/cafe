@@ -1,0 +1,257 @@
+.section {
+  --cream: #f6ead4;
+  --copper: #d9a066;
+  padding: 40px 0 24px;
+}
+
+/* ---------- Frame ---------- */
+
+.frame {
+  position: relative;
+  /* lines up with the navbar: logo on the left, Order button on the right
+     (navbar = 1200px max with 80px side padding → 1040px of content) */
+  width: min(1040px, calc(100% - 160px));
+  /* a little wider than the photos (1.6:1), so only a sliver of top and
+     bottom is trimmed while keeping the section short */
+  aspect-ratio: 1040 / 530;
+  max-height: 76svh;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #120c09;
+  color: var(--cream);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.slideActive {
+  opacity: 1;
+}
+
+.image {
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 8s ease-out;
+}
+
+/* slow push-in while the chapter is on screen */
+.slideActive .image {
+  transform: scale(1);
+}
+
+/* darken the bottom-left so the text always reads */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10, 6, 4, 0.85) 0%, rgba(10, 6, 4, 0) 45%),
+    radial-gradient(
+      ellipse 60% 70% at 0% 100%,
+      rgba(10, 6, 4, 0.7),
+      transparent 70%
+    ),
+    linear-gradient(to bottom, rgba(10, 6, 4, 0.45), transparent 22%);
+}
+
+/* ---------- Text ---------- */
+
+.eyebrow {
+  position: absolute;
+  top: 36px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--copper);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.eyebrowLine {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+
+.caption {
+  position: absolute;
+  left: 48px;
+  bottom: 96px;
+  display: flex;
+  align-items: flex-end;
+  gap: 36px;
+  max-width: min(760px, calc(100% - 96px));
+}
+
+.numeral {
+  color: var(--copper);
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: clamp(88px, 11vw, 160px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.line {
+  max-width: 440px;
+  margin: 0 0 6px;
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  animation: rise 0.9s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Progress bar ---------- */
+
+.progress {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  bottom: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(246, 234, 212, 0.22);
+}
+
+.stepDone .track {
+  background: rgba(246, 234, 212, 0.7);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left;
+  animation: fill linear forwards;
+}
+
+/* hovering the photo pauses the story */
+.frame:hover .fill {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.stepLabel {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.step:hover .stepLabel,
+.stepActive .stepLabel {
+  opacity: 1;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 24px 0 16px;
+  }
+
+  /* phones: the photo's shape is too short for the text, so crop instead */
+  .frame {
+    height: clamp(460px, 78svh, 620px);
+    aspect-ratio: auto;
+    border-radius: 20px;
+  }
+
+  .eyebrow {
+    top: 24px;
+    left: 22px;
+  }
+
+  .caption {
+    left: 22px;
+    bottom: 84px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: calc(100% - 44px);
+  }
+
+  .progress {
+    left: 22px;
+    right: 22px;
+    bottom: 24px;
+    gap: 10px;
+  }
+
+  .stepLabel {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* matches the navbar's 16px side padding on phones */
+@media (max-width: 640px) {
+  .frame {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .image {
+    transition: none;
+  }
+
+  .numeral,
+  .line {
+    animation: none;
+  }
+}
